@@ -2,15 +2,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// Node structure
-struct Node
+// Node           ure
+typedef struct 
 {
     int data;
     struct Node *next;
-};
+}Node;
 
 // Global head pointer
-struct Node *head = NULL;
+           Node *head = NULL;
 
 
 /*Before
@@ -30,9 +30,9 @@ Head
 // Insert at beginning
 void insertBeginning(int value)
 {
-    struct Node *newNode;
+    Node *newNode;
 
-    newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode = malloc(sizeof(Node));
 
     if (newNode == NULL)
     {
@@ -55,10 +55,10 @@ Insert 40
 
 void insertEnd(int value)
 {
-    struct Node *newNode;
-    struct Node *temp;
+               Node *newNode;
+               Node *temp;
 
-    newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode = malloc(sizeof(Node));
 
     if (newNode == NULL)
     {
@@ -97,8 +97,8 @@ After
 
 void insertMiddle(int key, int value)
 {
-    struct Node *temp;
-    struct Node *newNode;
+               Node *temp;
+               Node *newNode;
 
     temp = head;
 
@@ -106,7 +106,7 @@ void insertMiddle(int key, int value)
     {
         if (temp->data == key)
         {
-            newNode = (struct Node *)malloc(sizeof(struct Node));
+            newNode = malloc(sizeof(Node));
 
             if (newNode == NULL)
             {
@@ -131,7 +131,7 @@ void insertMiddle(int key, int value)
 // Display linked list
 void display()
 {
-    struct Node *temp;
+               Node *temp;
 
     temp = head;
 
@@ -149,7 +149,7 @@ void display()
 // Free all allocated memory
 void freeList()
 {
-    struct Node *temp;
+               Node *temp;
 
     while (head != NULL)
     {
